@@ -1,0 +1,83 @@
+% Borrador de trabajo en español. No es el manuscrito de envío.
+% No sustituye articulo_plantilla_ES.tex ni cambia el protocolo vigente.
+% Antes del envío: confirmar autores, traducir al inglés, cerrar el cribado
+% y completar las declaraciones editoriales, el diagrama y la lista PRISMA.
+\documentclass[agriculture,systematicreview,submit,pdftex,moreauthors]{Definitions/mdpi}
+% Valores internos de la plantilla para compilación; no son datos de publicación.
+\firstpage{1}
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\doinum{}
+\usepackage[spanish,es-tabla]{babel}
+\datepublished{ }
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\Title{Inteligencia artificial basada en imágenes y espectroscopía en cultivos hortícolas: revisión sistemática con énfasis en la composición nutricional}
+\Author{Autores por confirmar}
+\AuthorNames{Autores por confirmar}
+\address{Afiliaciones por confirmar}
+\abstract{La apariencia externa de un producto hortícola no permite establecer por sí sola su composición nutricional. Esta revisión sistemática examina métodos de inteligencia artificial basados en imágenes o espectroscopía para cuantificar severidad de enfermedades y estimar calidad interna o rendimiento, con énfasis en la predicción de nutrientes, vitaminas y minerales en la porción comestible. Se ejecutaron búsquedas en Scopus, Web of Science, IEEE Xplore y ScienceDirect. La síntesis prevista distinguirá los analitos medidos mediante un método de referencia de los indicadores indirectos, y comparará las redes neuronales convolucionales con otros modelos cuando exista evidencia comparable. El cribado, la síntesis y las conclusiones están pendientes.}
+\keyword{revisión sistemática; cultivos hortícolas; calidad interna; composición nutricional; imágenes hiperespectrales; espectroscopía; redes neuronales convolucionales}
+
+\begin{document}
+
+\section{Introducción}
+Evaluar qué contiene un alimento es distinto de clasificar su apariencia. El color, la forma y la madurez visual pueden aportar información útil para la selección comercial, pero no demuestran por sí solos cuánto contiene el tejido comestible de un nutriente concreto. Las imágenes y la espectroscopía permiten construir modelos que relacionan señales visuales o espectrales con mediciones de referencia. La utilidad de estas estimaciones depende, entre otros factores, del analito, de la parte del producto observada y de si el modelo conserva su desempeño en muestras independientes.
+
+Existen ejemplos que ilustran la diferencia. Eshkabilov y Simko evaluaron modelos de aprendizaje automático para estimar azúcares, vitamina C, beta-caroteno y elementos como fósforo y potasio a partir de reflectancia hiperespectral en lechuga de hoja joven \cite{lettuce2024}. Kämper y colaboradores contrastaron imágenes del tejido y de la piel del aguacate Hass con mediciones de laboratorio de ácidos grasos y minerales mediante regresión por mínimos cuadrados parciales (PLSR) \cite{avocado2020}. Estos antecedentes ilustran el problema de medición; no prueban que una sola modalidad o arquitectura pueda cuantificar cualquier nutriente ni representan resultados de inclusión de esta revisión.
+
+Este trabajo examina la evidencia empírica sobre severidad, calidad interna y rendimiento en productos hortícolas, con una síntesis específica de la composición nutricional de la porción comestible. En esa síntesis se analizará qué analitos se han estimado, con qué señales y métodos de referencia, y bajo qué condiciones se validaron los modelos. Se prestará especial atención a las redes neuronales convolucionales (CNN), sin excluir los comparadores elegibles del protocolo. La deficiencia mineral foliar como indicador del estado de la planta se distinguirá del contenido mineral del alimento.
+
+\section{Materiales y métodos}
+\subsection{Protocolo y criterios de elegibilidad}
+La revisión se guía por el protocolo interno v1.4, no registrado externamente. El reporte final utilizará PRISMA 2020 y PRISMA-S \cite{prisma2020,prismas}. Son elegibles estudios empíricos primarios, publicados como artículos de revista o trabajos de congreso en español o inglés, que empleen IA o aprendizaje supervisado con imágenes o espectroscopía en un producto hortícola y evalúen al menos uno de los resultados del protocolo: severidad, calidad interna o rendimiento. La clasificación exclusivamente visual o comercial se excluirá cuando no se relacione con un resultado elegible. Las revisiones previas se usarán como contexto o para localizar fuentes, sin contarlas como estudios primarios.
+
+\subsection{Búsqueda e identificación}
+La instantánea operativa \texttt{v2.2-candidate} se ejecutó el 14 de septiembre de 2026. Se exportaron 592 registros de Scopus, 414 de Web of Science, 85 de IEEE Xplore y 38 de ScienceDirect (1129 en total). Tras la normalización y la deduplicación quedaron 766 registros únicos. Estos conteos corresponden solo a identificación; no representan estudios incluidos. Las cadenas por plataforma, los límites aplicados y el registro de ejecución se adjuntarán como material suplementario.
+
+\subsection{Selección de estudios}
+Se propone calibrar los criterios con un conjunto de 30 a 50 registros y revisión humana antes de cribar los 766 títulos y resúmenes. Los registros pertinentes e inciertos pasarán a evaluación a texto completo. Se documentarán las decisiones y sus razones por identificador, y los informes no recuperados se contabilizarán únicamente entre los informes cuyo texto completo se buscó para decidir elegibilidad. La falta de PDF no es motivo de exclusión temática en el cribado inicial. Las funciones de los revisores y de cualquier herramienta de apoyo se consignarán según la ejecución real.
+
+\subsection{Extracción de datos}
+Para cada estudio primario se registrarán el cultivo, cultivar y tejido; la modalidad de captura; el tamaño muestral y la unidad de partición; el analito, la unidad y la base fresca o seca; el método de referencia; la arquitectura y sus comparadores; y el contexto de validación. El formulario se probará en una muestra de estudios antes de aplicarlo al corpus final. Se distinguirán los nutrientes cuantificados y los compuestos específicos de los indicadores fisicoquímicos, como sólidos solubles, acidez o firmeza. Los grados Brix no se interpretarán como medición de una vitamina o mineral.
+
+\subsection{Evaluación del riesgo de sesgo y la aplicabilidad}
+La pauta de evaluación se definirá y pilotará antes de calificar los estudios. Se propone revisar por separado la representatividad de las muestras, la calidad del método de referencia y el diseño de validación. En el análisis predictivo se examinará si imágenes o muestras del mismo individuo aparecen en entrenamiento y prueba, si el preprocesamiento se ajustó sin usar el conjunto de prueba y si se evaluó el desempeño en lotes, cultivares o sitios independientes. Los juicios deberán registrar su justificación y diferenciar ausencia de información de deficiencias verificadas. No se usará el cuartil de la revista ni una métrica de desempeño como sustituto de esta evaluación.
+
+\subsection{Plan de síntesis}
+La síntesis se organizará primero por resultado del protocolo y, dentro de calidad nutricional, por analito, modalidad, tejido y tipo de validación. Se compararán arquitecturas, incluidas las CNN, y modelos de referencia únicamente cuando la tarea, la medición y la evaluación sean comparables. En regresión se conservarán la unidad y la base del error junto con métricas como RMSE, MAE o $R^2$. Se prevé una síntesis narrativa estructurada y tablas comparativas para la evidencia heterogénea; un metaanálisis solo se considerará cuando exista una base de comparación justificable. Se separarán las pruebas internas de las externas al interpretar la evidencia.
+
+\section{Resultados}
+Pendiente de cerrar el cribado y la elegibilidad. Incorporar el diagrama PRISMA a partir de las decisiones registradas y una tabla de estudios por analito, modalidad, método de referencia y validación.
+
+\section{Discusión}
+Pendiente de la síntesis. Distinguir capacidad predictiva en condiciones de calibración, generalización demostrada y ausencia de evidencia suficiente, sin extrapolar entre cultivos o nutrientes.
+
+\section{Conclusiones}
+Pendientes de la evaluación del corpus final.
+
+\reftitle{Referencias}
+\begin{thebibliography}{999}
+
+\bibitem{lettuce2024}
+Eshkabilov, S.; Simko, I. Assessing Contents of Sugars, Vitamins, and Nutrients in Baby Leaf Lettuce from Hyperspectral Data with Machine Learning Models. \emph{Agriculture} \textbf{2024}, \emph{14}, 834. \url{https://doi.org/10.3390/agriculture14060834}.
+
+\bibitem{avocado2020}
+Kämper, W.; Trueman, S.J.; Tahmasbian, I.; Hosseini Bai, S. Rapid Determination of Nutrient Concentrations in Hass Avocado Fruit by Vis/NIR Hyperspectral Imaging of Flesh or Skin. \emph{Remote Sens.} \textbf{2020}, \emph{12}, 3409. \url{https://doi.org/10.3390/rs12203409}.
+
+\bibitem{prisma2020}
+Page, M.J.; et al. The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. \emph{BMJ} \textbf{2021}, \emph{372}, n71. \url{https://doi.org/10.1136/bmj.n71}.
+
+\bibitem{prismas}
+Rethlefsen, M.L.; et al. PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic reviews. \emph{Syst. Rev.} \textbf{2021}, \emph{10}, 39. \url{https://doi.org/10.1186/s13643-020-01542-z}.
+
+\end{thebibliography}
+
+% Modelos editoriales consultados, no incluidos como evidencia primaria:
+% Agriculture 2026, 16, 1506: https://doi.org/10.3390/agriculture16141506
+% Agriculture 2026, 16, 1262: https://doi.org/10.3390/agriculture16121262
+\end{document}
