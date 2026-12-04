@@ -20,7 +20,10 @@ from academic_search import (
 
 class AcademicSearchTests(unittest.TestCase):
     def test_loads_all_database_configs(self):
-        configs = load_configs(Path(__file__).parent / "search_automation" / "databases.json")
+        config_file = Path(__file__).parent / "search_automation" / "databases.json"
+        if not config_file.is_file():
+            self.skipTest("Requiere la configuración local de las bases académicas")
+        configs = load_configs(config_file)
         self.assertEqual({"scopus", "ieee", "wos", "sciencedirect"}, set(configs))
 
     def test_read_query_requires_exactly_one_source(self):

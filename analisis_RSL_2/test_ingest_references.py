@@ -79,6 +79,8 @@ class IngestReferencesTests(unittest.TestCase):
 
     def test_definitive_v19_integration(self):
         export_dir = ROOT / "csv/search_exports/definitive/v1.9"
+        if not export_dir.is_dir():
+            self.skipTest("Requiere los exportes bibliográficos locales de la corrida v1.9")
         inputs = discover_inputs(export_dir=export_dir, include_historical=False)
         result = ingest(inputs, "test_v19_definitive")
 
